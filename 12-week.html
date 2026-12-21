@@ -551,9 +551,10 @@ function currentWeekNum(){
 
 function renderTabs(){
   tabsEl.innerHTML='';
+  const curN = currentWeekNum();
   weeks.forEach((w,i)=>{
     const btn = document.createElement('button');
-    btn.className='tab'+(i===0?' active':'')+(doneSet.has(w.n)?' done':'')+(w.n===currentWeekNum()?' cur':'');
+    btn.className='tab'+(w.n===curN?' active':'')+(doneSet.has(w.n)?' done':'')+(w.n===curN?' cur':'');
     btn.dataset.phase = w.phase;
     btn.innerHTML = `<div class="dot"></div>W${String(w.n).padStart(2,'0')}`;
     btn.onclick = ()=>switchWeek(i);
@@ -563,12 +564,10 @@ function renderTabs(){
 
 function renderPanels(){
   const curW = currentWeekNum();
-  let first = 0;
-  weeks.forEach((w,i)=>{ if(w.n===curW) first=i; });
   mainEl.innerHTML='';
   weeks.forEach((w,i)=>{
     const div=document.createElement('div');
-    div.className='week-panel'+(i===0?' active':'');
+    div.className='week-panel'+(w.n===curW?' active':'');
     div.id='w'+i;
     const hdr=`<div class="week-hdr">
       <div class="w-num c-${phaseColor[w.phase]}">${String(w.n).padStart(2,'0')}</div>
