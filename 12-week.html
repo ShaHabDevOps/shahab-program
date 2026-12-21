@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ShaHab — 12-Week Program</title>
+<meta name="theme-color" content="#0d0d0d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ShaHab 12W">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0b0b0c;--surface:#131315;--card:#1a1a1d;--card2:#1f1f23;--border:#2a2a2f;
+  --red:#e63946;--blue:#3a86ff;--green:#2ecc71;--gold:#f4a261;--teal:#2ec4b6;--gray:#777;
+  --white:#f2f2f3;--muted:#8a8a92;--label:#a5a5ad;
+  --r:14px;
+}
+html{background:var(--bg);scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:14px;line-height:1.5;min-height:100vh;-webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom)}
+
+/* TOP NAV */
+.topnav{position:sticky;top:0;z-index:300;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:rgba(11,11,12,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.brand{font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.brand span{color:var(--red)}
+.topnav a{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:6px 10px;border:1px solid var(--border);border-radius:20px;transition:color .2s,border-color .2s}
+.topnav a:hover{color:var(--white);border-color:var(--muted)}
+
+/* HERO */
+.hero{background:linear-gradient(180deg,#151517 0%,#0b0b0c 100%);border-bottom:1px solid var(--border);padding:34px 20px 26px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'SBD';position:absolute;font-size:230px;font-weight:900;color:rgba(230,57,70,.045);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;letter-spacing:-10px;white-space:nowrap;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
+.hero-tag{font-size:10px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--red);margin-bottom:10px}
+.hero h1{font-size:clamp(28px,7vw,58px);font-weight:900;letter-spacing:-1.5px;margin-bottom:6px;text-transform:uppercase;line-height:1.05}
+.hero h1 span{color:var(--red)}
+.hero-sub{font-size:12px;color:var(--muted);letter-spacing:2px;text-transform:uppercase}
+.maxes{display:flex;justify-content:center;gap:2px;margin-top:22px;flex-wrap:wrap}
+.max-chip{background:var(--card);border:1px solid var(--border);padding:10px 18px;text-align:center}
+.max-chip:first-child{border-radius:10px 0 0 10px}
+.max-chip:last-child{border-radius:0 10px 10px 0}
+.max-val{font-size:22px;font-weight:900;color:var(--white);line-height:1}
+.max-val span{font-size:13px;color:var(--red)}
+.max-label{font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:3px}
+.basis{max-width:640px;margin:14px auto 0;font-size:11px;color:var(--muted);background:rgba(244,162,97,.06);border:1px solid rgba(244,162,97,.18);border-radius:10px;padding:8px 14px;line-height:1.5}
+.basis b{color:var(--gold)}
+
+/* RULES STRIP */
+.rules{max-width:960px;margin:18px auto 0;padding:0 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.rule{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:12px 14px;display:flex;gap:10px;align-items:flex-start}
+.rule-ic{font-size:16px;line-height:1.3;flex-shrink:0}
+.rule b{display:block;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:2px}
+.rule span{font-size:11.5px;color:var(--muted);line-height:1.45}
+.r1 b{color:var(--blue)}.r2 b{color:var(--gold)}.r3 b{color:var(--green)}.r4 b{color:var(--teal)}
+
+/* TABS */
+.tabs-outer{position:sticky;top:47px;z-index:200;background:rgba(11,11,12,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border);margin-top:18px}
+.tabs{display:flex;max-width:960px;margin:0 auto;overflow-x:auto;scrollbar-width:none;padding:2px 6px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;min-width:64px;padding:9px 8px 7px;background:none;border:none;border-bottom:3px solid transparent;color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;transition:color .15s,border-color .15s;white-space:nowrap;text-align:center;position:relative;-webkit-tap-highlight-color:transparent}
+.tab:hover{color:var(--white)}
+.tab .dot{width:5px;height:5px;border-radius:50%;margin:0 auto 4px;background:currentColor;opacity:.45}
+.tab.active{color:var(--white);border-bottom-color:currentColor}
+.tab.active .dot{opacity:1}
+.tab.done::after{content:'✓';position:absolute;top:2px;right:4px;font-size:9px;color:var(--green);font-weight:900}
+.tab[data-phase="vol"] .dot{background:var(--blue)}
+.tab[data-phase="str"] .dot{background:var(--red)}
+.tab[data-phase="del"] .dot{background:#909090}
+.tab[data-phase="peak"] .dot{background:var(--gold)}
+.tab[data-phase="prep"] .dot{background:var(--teal)}
+.tab[data-phase="max"] .dot{background:var(--green)}
+
+/* MAIN */
+.main{max-width:960px;margin:0 auto;padding:22px 14px 70px}
+.week-panel{display:none}
+.week-panel.active{display:block;animation:fade .22s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* WEEK HEADER */
+.week-hdr{display:flex;align-items:flex-start;gap:14px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+.w-num{font-size:66px;font-weight:900;line-height:1;letter-spacing:-4px;opacity:.14;flex-shrink:0}
+.w-num.c-blue{color:var(--blue)}.w-num.c-red{color:var(--red)}.w-num.c-gray{color:#aaa}.w-num.c-gold{color:var(--gold)}.w-num.c-teal{color:var(--teal)}.w-num.c-green{color:var(--green)}
+.w-info{flex:1;padding-top:6px;min-width:0}
+.phase-pill{display:inline-block;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:3px 10px;border-radius:20px;margin-bottom:7px}
+.pill-vol{background:rgba(58,134,255,.12);color:var(--blue);border:1px solid rgba(58,134,255,.25)}
+.pill-str{background:rgba(230,57,70,.12);color:var(--red);border:1px solid rgba(230,57,70,.25)}
+.pill-del{background:rgba(100,100,100,.12);color:#999;border:1px solid rgba(100,100,100,.2)}
+.pill-peak{background:rgba(244,162,97,.12);color:var(--gold);border:1px solid rgba(244,162,97,.25)}
+.pill-prep{background:rgba(46,196,182,.12);color:var(--teal);border:1px solid rgba(46,196,182,.25)}
+.pill-max{background:rgba(46,204,113,.12);color:var(--green);border:1px solid rgba(46,204,113,.25)}
+.w-name{font-size:21px;font-weight:800;text-transform:uppercase;letter-spacing:.4px}
+.w-desc{font-size:12px;color:var(--muted);margin-top:3px}
+.done-btn{flex-shrink:0;align-self:flex-start;margin-top:6px;font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted);background:var(--card);border:1px solid var(--border);border-radius:20px;padding:7px 12px;cursor:pointer;transition:all .2s;-webkit-tap-highlight-color:transparent}
+.done-btn:hover{color:var(--white);border-color:var(--muted)}
+.done-btn.is-done{color:var(--green);border-color:rgba(46,204,113,.4);background:rgba(46,204,113,.07)}
+
+/* SESSIONS */
+.sessions{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:10px;margin-bottom:14px}
+.s-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.s-head{background:var(--card2);padding:9px 13px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border)}
+.s-day{font-size:16px;font-weight:900;color:var(--red);letter-spacing:1px;min-width:38px;text-transform:uppercase}
+.s-info{min-width:0}
+.s-name{font-size:9.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.s-focus{font-size:11px;color:var(--label);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s-body{padding:8px 13px;flex:1}
+.ex{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border)}
+.ex:last-child{border:none;padding-bottom:0}
+.ex-l{flex:1;min-width:0}
+.ex-n{font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.3px;color:var(--white)}
+.ex-t{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-top:1px}
+.t-pri{color:var(--red)}.t-sec{color:var(--blue)}.t-acc{color:#8a8a92}.t-vol{color:var(--gold)}.t-fix{color:var(--green)}
+.ex-nt{font-size:10px;color:var(--muted);margin-top:2px;font-style:italic}
+.ex-r{text-align:right;flex-shrink:0;margin-left:10px}
+.ex-w{font-size:18px;font-weight:900;color:var(--red);line-height:1}
+.ex-s{font-size:10.5px;color:var(--label);letter-spacing:.5px;margin-top:2px}
+
+/* REST / AUTO / CLOSED */
+.s-card.resty .s-head{background:transparent;border-bottom:1px dashed var(--border)}
+.s-card.resty .s-day{color:var(--gray)}
+.rc-body{padding:16px 14px;text-align:center;color:var(--muted);font-size:12px;line-height:1.55}
+.rc-body b{color:var(--label);display:block;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:3px}
+.s-card.auto{border-style:dashed;border-color:rgba(244,162,97,.35)}
+.s-card.auto .s-day{color:var(--gold)}
+.s-card.auto .rc-body b{color:var(--gold)}
+.s-card.closed{opacity:.55}
+.s-card.closed .s-day{color:var(--gray)}
+
+/* BACK HEALTH CARD */
+.bh-card{background:linear-gradient(180deg,rgba(46,196,182,.07),rgba(46,196,182,.02));border:1px solid rgba(46,196,182,.28);border-radius:var(--r);padding:12px 15px;margin-bottom:14px}
+.bh-hdr{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.bh-hdr b{font-size:10.5px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--teal)}
+.bh-hdr span{font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.bh-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px 16px}
+.bh-item{font-size:12px;color:var(--label);display:flex;justify-content:space-between;gap:8px;padding:3px 0}
+.bh-item b{color:var(--white);font-weight:600}
+.bh-item span{color:var(--muted);flex-shrink:0}
+
+/* NOTE */
+.w-note{background:var(--surface);border:1px solid var(--border);border-radius:0 10px 10px 0;padding:11px 15px;font-size:12px;color:var(--label);line-height:1.65}
+.w-note b{color:var(--white)}
+.border-blue{border-left:3px solid var(--blue)}.border-red{border-left:3px solid var(--red)}.border-gray{border-left:3px solid #444}.border-gold{border-left:3px solid var(--gold)}.border-teal{border-left:3px solid var(--teal)}.border-green{border-left:3px solid var(--green)}
+
+/* MAX TEST */
+.max-section-title{font-size:10.5px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin:14px 0 9px}
+.max-lift-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:10px}
+.max-lift-head{background:rgba(46,204,113,.07);border-bottom:1px solid var(--border);padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.max-lift-name{font-size:14px;font-weight:900;text-transform:uppercase;letter-spacing:1px}
+.max-lift-target{font-size:11.5px;color:var(--green);font-weight:700}
+.max-lift-body{padding:6px 14px 10px}
+.attempt{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--border);font-size:12.5px}
+.attempt:last-child{border:none}
+.a-num{font-size:9.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);min-width:74px}
+.a-kg{font-size:15px;font-weight:800;color:var(--white);flex:1}
+.a-note{font-size:10.5px;color:var(--muted)}
+.attempt.is-max .a-num,.attempt.is-max .a-kg{color:var(--green)}
+
+/* FOOTER */
+.footer{text-align:center;padding:26px 20px calc(26px + env(safe-area-inset-bottom));color:var(--muted);font-size:11px;letter-spacing:1px;border-top:1px solid var(--border);line-height:1.8}
+
+/* INSTALL BANNER */
+.install{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:400;background:rgba(26,26,29,.95);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(230,57,70,.35);border-radius:16px;padding:12px 40px 12px 14px;display:none;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+.install.show{display:block;animation:fade .3s ease}
+.install b{display:block;font-size:12px;letter-spacing:.5px;margin-bottom:2px}
+.install span{font-size:11px;color:var(--muted);line-height:1.5}
+.install-x{position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:14px;line-height:1;cursor:pointer}
+
+@media(max-width:560px){
+  .sessions{grid-template-columns:1fr}
+  .hero h1{font-size:27px}
+  .maxes{gap:1px}
+  .max-chip{padding:8px 11px}
+  .max-val{font-size:18px}
+  .w-num{font-size:48px}
+  .w-name{font-size:17px}
+  .tabs-outer{top:45px}
+  .topnav{padding:9px 12px}
+  .topnav a{font-size:10px;padding:5px 8px}
+}
+</style>
+</head>
+<body>
+
+<div class="topnav">
+  <div class="brand">Sha<span>Hab</span> · 12W</div>
+  <div style="display:flex;gap:6px">
+    <a href="index.html">8-Week</a>
+    <a href="meal-plan.html">Meals</a>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-tag">12-Week Powerlifter Program · Post-Ramadan Block</div>
+  <h1>Sha<span>Hab</span></h1>
+  <div class="hero-sub">Squat · Bench · Deadlift · Strength + Recovery First</div>
+  <div class="maxes">
+    <div class="max-chip"><div class="max-val">170<span>kg</span></div><div class="max-label">Squat</div></div>
+    <div class="max-chip"><div class="max-val">120<span>kg</span></div><div class="max-label">Bench</div></div>
+    <div class="max-chip"><div class="max-val">180<span>kg</span></div><div class="max-label">Deadlift</div></div>
+    <div class="max-chip"><div class="max-val">470<span>kg</span></div><div class="max-label">Total</div></div>
+  </div>
+  <div class="basis"><b>Weight basis:</b> all loads are calculated from 170 / 120 / 180. After your Week-8 max test (before Ramadan) we update every number — the plan structure stays, only the kg change.</div>
+</div>
+
+<div class="rules">
+  <div class="rule r1"><div class="rule-ic">⏱️</div><div><b>90 Min Sessions</b><span>6:30–8:30 PM on Sun · Tue · Wed</span></div></div>
+  <div class="rule r2"><div class="rule-ic">🏋️</div><div><b>Belt Rule</b><span>Belt ON at 85%+ on squat &amp; deadlift. OFF for warm-ups.</span></div></div>
+  <div class="rule r3"><div class="rule-ic">🌙</div><div><b>Friday Rule</b><span>Auto-regulated. Fuel + feel decide. Light or rest — never push.</span></div></div>
+  <div class="rule r4"><div class="rule-ic">🛡️</div><div><b>Back Health</b><span>5-min routine after Tuesday &amp; Wednesday. Non-negotiable.</span></div></div>
+</div>
+
+<div class="tabs-outer">
+  <div class="tabs" id="tabs"></div>
+</div>
+
+<div class="main" id="main"></div>
+
+<div class="footer">Sun · Tue · Wed Training &nbsp;·&nbsp; Thu Work/Rest &nbsp;·&nbsp; Fri Auto-Regulated &nbsp;·&nbsp; Sat Gym Closed<br>ShaHab 12-Week Program · 2026</div>
+
+<div class="install" id="install">
+  <button class="install-x" onclick="dismissInstall()">×</button>
+  <b>📱 Make this your gym app</b>
+  <span>Safari → Share → <b>Add to Home Screen</b>. Opens fullscreen, works offline in the gym.</span>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   12-WEEK PROGRAM DATA
+   maxes → weights: round(pct × max ÷ 2.5) × 2.5
+   ═══════════════════════════════════════════════════════════════ */
+const MAX = { sq: 170, bp: 120, dl: 180 };
+const kg = (lift, pct) => Math.round(MAX[lift] * pct / 2.5) * 2.5;
+
+const weeks = [
+  { n:1, phase:'vol', name:'Volume — Foundation', rpe:'RPE 7',
+    desc:'70% · Rebuild after the break · Perfect reps only · Back-health starts',
+    note:'<b>First week back.</b> Everything is intentionally easy — RPE 7. Belt off for warm-ups, belt on for working sets on squat and deadlift. If your lower back talks during a set, <b>stop the set</b> — position beats ego every single time.',
+    cfg:{ sq:{s:'4×6',p:.70}, bpSec:{s:'3×8',p:.65}, psq:{s:'3×4',p:.55}, lp:120,
+          bpPri:{s:'4×6',p:.70}, cgb:{s:'3×8',p:.60}, row:75, fp:20,
+          dl:{s:'4×5',p:.70}, ddl:{s:'3×5',p:.60}, lbp:{s:'3×6',p:.60}, lpd:70 } },
+
+  { n:2, phase:'vol', name:'Volume — Build', rpe:'RPE 7.5',
+    desc:'72.5% · Same sets, more weight · Back-health 2× / week',
+    note:'<b>Same sets, +2.5% on the bar.</b> Last rep should feel like a 7.5 — never a grind. Back-health routine after Tuesday and Wednesday. Sleep 8 h: that is where the muscle is actually built.',
+    cfg:{ sq:{s:'4×6',p:.725}, bpSec:{s:'3×8',p:.675}, psq:{s:'3×4',p:.575}, lp:130,
+          bpPri:{s:'4×6',p:.725}, cgb:{s:'3×8',p:.625}, row:77.5, fp:22.5,
+          dl:{s:'4×5',p:.725}, ddl:{s:'3×5',p:.625}, lbp:{s:'3×6',p:.625}, lpd:72.5 } },
+
+  { n:3, phase:'vol', name:'Volume — Peak', rpe:'RPE 8',
+    desc:'75% · Highest volume of the block · Push every set',
+    note:'<b>Volume peak.</b> If lower-back pain shows up mid-set, drop the weight 5% — <b>position first</b>. Paused squat at 60% is your technique insurance: slow down, stay tight, no bouncing.',
+    cfg:{ sq:{s:'4×6',p:.75}, bpSec:{s:'3×8',p:.70}, psq:{s:'3×4',p:.60}, lp:140,
+          bpPri:{s:'4×6',p:.75}, cgb:{s:'3×8',p:.65}, row:80, fp:25,
+          dl:{s:'4×5',p:.75}, ddl:{s:'3×5',p:.65}, lbp:{s:'3×6',p:.65}, lpd:75 } },
+
+  { n:4, phase:'vol', name:'Volume — Heavy', rpe:'RPE 8.5',
+    desc:'77.5% · Reps drop, load climbs · End of block 1',
+    note:'<b>Last volume week.</b> Belt on for all working sets on squat and deadlift. Deficit deadlift is your floor-pull fix — 3-inch deficit, slow and controlled. This is the hardest week of block 1: eat, sleep, recover.',
+    cfg:{ sq:{s:'4×5',p:.775}, bpSec:{s:'3×6',p:.725}, psq:{s:'3×4',p:.625}, lp:145,
+          bpPri:{s:'4×5',p:.775}, cgb:{s:'3×6',p:.675}, row:82.5, fp:25,
+          dl:{s:'4×4',p:.775}, ddl:{s:'3×4',p:.675}, lbp:{s:'3×5',p:.675}, lpd:77.5 } },
+
+  { n:5, phase:'str', name:'Strength — Enter', rpe:'RPE 8',
+    desc:'80% · Heavy load · Low reps · 3-min rests on main lifts',
+    note:'<b>Strength block begins.</b> Reps drop, weight jumps. Rest 3 minutes between main-lift sets — no rushing. The paused squat stays light and perfect: it exists to protect your back, not to tire you.',
+    cfg:{ sq:{s:'5×4',p:.80}, bpSec:{s:'3×5',p:.725}, psq:{s:'3×3',p:.65}, lp:150,
+          bpPri:{s:'5×4',p:.80}, cgb:{s:'3×6',p:.70}, row:85, fp:25,
+          dl:{s:'5×3',p:.80}, ddl:{s:'3×4',p:.675}, lbp:{s:'3×5',p:.675}, lpd:80 } },
+
+  { n:6, phase:'str', name:'Strength — Peak', rpe:'RPE 8.5',
+    desc:'82.5% · Strongest loading of the block · No failed reps',
+    note:'<b>Heaviest week of the strength block.</b> No failed reps — if a rep slows to a grind, end the set there. That is not weakness, that is CNS protection. Belt on at 85%+ always.',
+    cfg:{ sq:{s:'5×4',p:.825}, bpSec:{s:'3×5',p:.75}, psq:{s:'3×3',p:.675}, lp:155,
+          bpPri:{s:'5×4',p:.825}, cgb:{s:'3×6',p:.725}, row:87.5, fp:27.5,
+          dl:{s:'5×3',p:.825}, ddl:{s:'3×4',p:.70}, lbp:{s:'3×5',p:.70}, lpd:82.5 } },
+
+  { n:7, phase:'del', name:'Deload', rpe:'RPE 5–6',
+    desc:'60% · CNS reset · Mandatory · Sleep and eat well',
+    note:'<b>Deload is not optional.</b> 60% will feel silly — do it anyway. No accessories chasing, no extra sets. The back-health routine continues (light). Your CNS rebuilds this week; the next block is built on what you do here.',
+    cfg:{ sq:{s:'3×5',p:.60}, bpSec:{s:'3×5',p:.55}, psq:null, lp:100,
+          bpPri:{s:'3×5',p:.60}, cgb:null, row:70, fp:20,
+          dl:{s:'3×5',p:.60}, ddl:null, lbp:{s:'3×5',p:.55}, lpd:65 } },
+
+  { n:8, phase:'peak', name:'Peak — Enter', rpe:'RPE 8.5',
+    desc:'85% · Heavy triples & doubles · 4-min rests',
+    note:'<b>Peak begins.</b> Rest 4 minutes between heavy sets. Every rep fast and clean — no failure, no grinding. Belt on above 85% on every squat and deadlift set.',
+    cfg:{ sq:{s:'5×3',p:.85}, bpSec:{s:'3×3',p:.80}, psq:{s:'3×2',p:.70}, lp:160,
+          bpPri:{s:'5×3',p:.85}, cgb:{s:'3×4',p:.75}, row:87.5, fp:25,
+          dl:{s:'4×2',p:.85}, ddl:{s:'3×3',p:.70}, lbp:{s:'3×3',p:.70}, lpd:82.5 } },
+
+  { n:9, phase:'peak', name:'Peak — Build', rpe:'RPE 9',
+    desc:'87.5% · Doubles and singles feel powerful',
+    note:'<b>Heaviest singles start now.</b> Singles should feel powerful, never desperate. If bar speed dies, stop. Sleep 8+ hours, extra carbs the day before each heavy session.',
+    cfg:{ sq:{s:'4×2',p:.875}, bpSec:{s:'3×3',p:.825}, psq:{s:'3×2',p:.725}, lp:165,
+          bpPri:{s:'4×2',p:.875}, cgb:{s:'3×4',p:.775}, row:90, fp:27.5,
+          dl:{s:'3×2',p:.875}, ddl:{s:'3×3',p:.725}, lbp:{s:'3×3',p:.725}, lpd:85 } },
+
+  { n:10, phase:'peak', name:'Peak — Top', rpe:'RPE 9',
+    desc:'90% · Confidence singles · Friday = full rest',
+    note:'<b>Top singles week.</b> Confidence sets — fast, perfect reps only. This week Friday is <b>full rest</b>, no light session. Next week we sharpen, then we test.',
+    cfg:{ sq:{s:'3×1',p:.90}, bpSec:{s:'3×2',p:.85}, psq:{s:'3×1',p:.75}, lp:120,
+          bpPri:{s:'3×1',p:.90}, cgb:{s:'3×3',p:.80}, row:90, fp:27.5,
+          dl:{s:'3×1',p:.90}, ddl:{s:'2×3',p:.75}, lbp:{s:'3×2',p:.75}, lpd:85 } },
+
+  { n:11, phase:'prep', name:'Test Prep', rpe:'RPE 6–7',
+    desc:'Sharpen, don\'t tire · Fast bar speed · Sleep 8+ h',
+    note:'<b>Sharpen, don\'t tire.</b> Everything at RPE 6–7 with fast bar speed. No fatigue this week — arrive at the test hungry. Hydrate, sleep 8+ h, back-health routine daily (light).',
+    cfg:{ sq:{s:'3×2',p:.70}, bpSec:{s:'3×2',p:.70}, psq:null, lp:80,
+          bpPri:{s:'3×2',p:.70}, cgb:{s:'3×3',p:.65}, row:70, fp:20,
+          dl:{s:'2×1',p:.70}, ddl:null, lbp:{s:'2×2',p:.60}, lpd:65 } },
+
+  { n:12, phase:'max', name:'Max Test Week', rpe:'100%',
+    desc:'Test new 1RM on all 3 lifts · Record everything',
+    note:'<b>Test protocol.</b> Warm up properly — openers should feel easy. Rest 5 min before each max attempt. Never miss a lift: if unsure, take the lighter attempt. Record every number and send them to me — new maxes = new programming.',
+    isMax:true,
+    maxTests:[
+      { lift:'Back Squat', target:'Target: 175–182.5 kg', attempts:[
+        {label:'Warm-up', kg:'60 kg', note:'× 5 reps'},
+        {label:'Warm-up', kg:'100 kg', note:'× 3 reps'},
+        {label:'Warm-up', kg:'132.5 kg', note:'× 2 reps'},
+        {label:'Opener', kg:'152.5 kg', note:'× 1 · should feel easy'},
+        {label:'2nd Attempt', kg:'162.5 kg', note:'× 1 · RPE 9'},
+        {label:'MAX', kg:'170–182.5 kg', note:'× 1 · new max', isMax:true},
+      ]},
+      { lift:'Bench Press', target:'Target: 125–130 kg', attempts:[
+        {label:'Warm-up', kg:'50 kg', note:'× 5 reps'},
+        {label:'Warm-up', kg:'80 kg', note:'× 3 reps'},
+        {label:'Warm-up', kg:'100 kg', note:'× 2 reps'},
+        {label:'Opener', kg:'112.5 kg', note:'× 1 · should feel easy'},
+        {label:'2nd Attempt', kg:'120 kg', note:'× 1 · RPE 9'},
+        {label:'MAX', kg:'125–130 kg', note:'× 1 · new max', isMax:true},
+      ]},
+      { lift:'Conventional Deadlift', target:'Target: 185–192.5 kg', attempts:[
+        {label:'Warm-up', kg:'70 kg', note:'× 5 reps'},
+        {label:'Warm-up', kg:'110 kg', note:'× 3 reps'},
+        {label:'Warm-up', kg:'145 kg', note:'× 2 reps'},
+        {label:'Opener', kg:'162.5 kg', note:'× 1 · should feel easy'},
+        {label:'2nd Attempt', kg:'175 kg', note:'× 1 · RPE 9'},
+        {label:'MAX', kg:'182.5–192.5 kg', note:'× 1 · new max', isMax:true},
+      ]},
+    ],
+    testDays:[
+      {day:'SUN', lift:'Squat Max Test'},
+      {day:'TUE', lift:'Bench Max Test'},
+      {day:'WED', lift:'Deadlift Max Test'},
+      {day:'FRI', lift:'Full Rest'},
+    ]
+  },
+];
+
+/* ═══════════════════════════════════════════════════════════════
+   RENDER
+   ═══════════════════════════════════════════════════════════════ */
+const phaseColor = {vol:'blue', str:'red', del:'gray', peak:'gold', prep:'teal', max:'green'};
+const phasePill  = {vol:'Volume', str:'Strength', del:'Deload', peak:'Peak', prep:'Test Prep', max:'Max Test'};
+const pillClass  = {vol:'pill-vol', str:'pill-str', del:'pill-del', peak:'pill-peak', prep:'pill-prep', max:'pill-max'};
+const tagClass   = {pri:'t-pri', sec:'t-sec', acc:'t-acc', vol:'t-vol', fix:'t-fix'};
+const tagLabel   = {pri:'Primary', sec:'Secondary', acc:'Accessory', vol:'Volume', fix:'Weak Point'};
+
+const DONE_KEY = 'sbd12.done';
+const doneSet = new Set(JSON.parse(localStorage.getItem(DONE_KEY) || '[]'));
+
+function ex(n,t,w,s,nt){ return `<div class="ex"><div class="ex-l"><div class="ex-n">${n}</div><div class="ex-t ${tagClass[t]}">${tagLabel[t]}</div>${nt?`<div class="ex-nt">${nt}</div>`:''}</div><div class="ex-r"><div class="ex-w">${w}</div><div class="ex-s">${s}</div></div></div>`; }
+function kgEx(n,t,lift,cfgObj,nt){ return cfgObj ? ex(n,t,kg(lift,cfgObj.p)+' kg',cfgObj.s,nt) : ''; }
+
+function sessionCard(day, focus, inner, extra=''){
+  return `<div class="s-card ${extra}"><div class="s-head"><div class="s-day">${day}</div><div class="s-info"><div class="s-name">${focus[0]}</div><div class="s-focus">${focus[1]}</div></div></div><div class="s-body">${inner}</div></div>`;
+}
+
+function restCard(day, title, text, cls='resty'){
+  return `<div class="s-card ${cls}"><div class="s-head"><div class="s-day">${day}</div><div class="s-info"><div class="s-name">${title}</div></div></div><div class="rc-body"><b>${day==='SAT'?'Gym closed':'Recovery'}</b>${text}</div></div>`;
+}
+
+const backHealthCard = `<div class="bh-card">
+  <div class="bh-hdr"><b>🛡️ Back Health · 5 min</b><span>after this session</span></div>
+  <div class="bh-grid">
+    <div class="bh-item"><b>Dead bug</b><span>2 × 10</span></div>
+    <div class="bh-item"><b>Bird dog</b><span>2 × 10 / side</span></div>
+    <div class="bh-item"><b>Plank</b><span>3 × 30 sec</span></div>
+    <div class="bh-item"><b>Hip hinge · empty bar</b><span>2 × 10</span></div>
+  </div>
+</div>`;
+
+function sunCard(cfg){
+  return sessionCard('SUN', ['Training Day','Squat Primary · Bench Secondary'],
+    ex('Back Squat','pri', kg('sq',cfg.sq.p)+' kg', cfg.sq.s) +
+    ex('Bench Press','sec', kg('bp',cfg.bpSec.p)+' kg', cfg.bpSec.s) +
+    kgEx('Paused Squat','fix','sq',cfg.psq,'2-sec pause · back position') +
+    ex('Leg Press','acc', cfg.lp+' kg','4×10')
+  );
+}
+function tueCard(cfg){
+  return sessionCard('TUE', ['Training Day','Bench Primary · Weak Point'],
+    ex('Bench Press','pri', kg('bp',cfg.bpPri.p)+' kg', cfg.bpPri.s) +
+    kgEx('Close-Grip Bench','fix','bp',cfg.cgb,'Weak-point bench') +
+    ex('Barbell Row','acc', cfg.row+' kg','3×10') +
+    ex('Face Pulls','acc', cfg.fp+' kg','3×15') +
+    backHealthCard
+  );
+}
+function wedCard(cfg){
+  return sessionCard('WED', ['Training Day','Deadlift Primary · Light Bench'],
+    ex('Deadlift','pri', kg('dl',cfg.dl.p)+' kg', cfg.dl.s,'Belt at 85%+') +
+    kgEx('Deficit Deadlift','fix','dl',cfg.ddl,'3-inch deficit · floor pull fix ⚡') +
+    kgEx('Paused Bench — Light','vol','bp',cfg.lbp,'Technique only') +
+    ex('Lat Pulldown','acc', cfg.lpd+' kg','3×12') +
+    backHealthCard
+  );
+}
+
+/* Build tabs */
+const tabsEl = document.getElementById('tabs');
+weeks.forEach((w,i)=>{
+  const btn = document.createElement('button');
+  btn.className = 'tab'+(i===0?' active':'')+(doneSet.has(w.n)?' done':'');
+  btn.dataset.phase = w.phase;
+  btn.innerHTML = `<div class="dot"></div>W${String(w.n).padStart(2,'0')}`;
+  btn.onclick = ()=>switchWeek(i);
+  tabsEl.appendChild(btn);
+});
+
+/* Build panels */
+const mainEl = document.getElementById('main');
+weeks.forEach((w,i)=>{
+  const div = document.createElement('div');
+  div.className = 'week-panel'+(i===0?' active':'');
+  div.id = 'w'+i;
+
+  const hdr = `
+    <div class="week-hdr">
+      <div class="w-num c-${phaseColor[w.phase]}">${String(w.n).padStart(2,'0')}</div>
+      <div class="w-info">
+        <div class="phase-pill ${pillClass[w.phase]}">${phasePill[w.phase]}</div>
+        <div class="w-name">${w.name}</div>
+        <div class="w-desc">${w.rpe} · ${w.desc}</div>
+      </div>
+      <button class="done-btn${doneSet.has(w.n)?' is-done':''}" data-week="${w.n}">${doneSet.has(w.n)?'✓ Done':'Mark done'}</button>
+    </div>`;
+
+  if(w.isMax){
+    div.innerHTML = hdr +
+      `<div class="sessions" style="grid-template-columns:repeat(auto-fill,minmax(190px,1fr))">
+        ${w.testDays.map(d=>`
+          <div class="s-card">
+            <div class="s-head"><div class="s-day">${d.day}</div><div class="s-info"><div class="s-name">${d.day==='FRI'?'Rest':'Max Test'}</div><div class="s-focus">${d.lift}</div></div></div>
+            <div class="rc-body" style="padding:14px">${d.day==='FRI'?'Full rest. Walk, sleep, eat.':'Work up to new 1RM.<br>Protocol below.'}</div>
+          </div>`).join('')}
+      </div>
+      <div class="max-section-title">Max Test Protocol — Attempt by Attempt</div>
+      ${w.maxTests.map(mt=>`
+        <div class="max-lift-card">
+          <div class="max-lift-head"><div class="max-lift-name">${mt.lift}</div><div class="max-lift-target">${mt.target}</div></div>
+          <div class="max-lift-body">
+            ${mt.attempts.map(a=>`
+              <div class="attempt${a.isMax?' is-max':''}">
+                <div class="a-num">${a.label}</div><div class="a-kg">${a.kg}</div><div class="a-note">${a.note}</div>
+              </div>`).join('')}
+          </div>
+        </div>`).join('')}
+      <div class="w-note border-green">${w.note}</div>`;
+  } else {
+    const c = w.cfg;
+    div.innerHTML = hdr +
+      `<div class="sessions">
+        ${sunCard(c)}
+        ${restCard('MON','Rest','No lifting. Walk if you like — keep the legs fresh for the week.')}
+        ${tueCard(c)}
+        ${wedCard(c)}
+        ${restCard('THU','Work / Rest','Office day. No training. Prioritise sleep and food — Friday decides itself.')}
+        ${restCard('FRI','Auto-Regulated','<b>Fuel + feel decide.</b> Ate well &amp; fresh → light technique session (empty bar or 50% × 3–5 fast reps on all 3). Poor fuel or tired → full rest.<br><b>No pushing. No guilt.</b>','auto')}
+        ${restCard('SAT','Gym Closed','Nepal rest day. Full recovery — this is when your body actually gets stronger.','resty closed')}
+      </div>
+      <div class="w-note border-${phaseColor[w.phase]}">${w.note}</div>`;
+  }
+
+  mainEl.appendChild(div);
+});
+
+/* Done buttons */
+document.querySelectorAll('.done-btn').forEach(btn=>{
+  btn.onclick = ()=>{
+    const n = Number(btn.dataset.week);
+    if(doneSet.has(n)){ doneSet.delete(n); btn.classList.remove('is-done'); btn.textContent='Mark done'; }
+    else { doneSet.add(n); btn.classList.add('is-done'); btn.textContent='✓ Done'; }
+    localStorage.setItem(DONE_KEY, JSON.stringify([...doneSet]));
+    document.querySelectorAll('.tab')[n-1].classList.toggle('done', doneSet.has(n));
+  };
+});
+
+function switchWeek(idx){
+  document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',i===idx));
+  document.querySelectorAll('.week-panel').forEach((p,i)=>p.classList.toggle('active',i===idx));
+  document.querySelectorAll('.tab')[idx].scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'});
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* Swipe between weeks */
+let tx=0, ty=0;
+document.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
+document.addEventListener('touchend',e=>{
+  const dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty;
+  if(Math.abs(dx)<60 || Math.abs(dx)<Math.abs(dy)*1.5) return;
+  const cur=[...document.querySelectorAll('.week-panel')].findIndex(p=>p.classList.contains('active'));
+  if(dx<0 && cur<weeks.length-1) switchWeek(cur+1);
+  if(dx>0 && cur>0) switchWeek(cur-1);
+},{passive:true});
+
+/* PWA */
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+/* iOS install hint */
+(function(){
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const standalone = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
+  if(isIOS && !standalone && !localStorage.getItem('sbd12.installDismissed')){
+    setTimeout(()=>document.getElementById('install').classList.add('show'), 2500);
+  }
+})();
+function dismissInstall(){
+  document.getElementById('install').classList.remove('show');
+  localStorage.setItem('sbd12.installDismissed','1');
+}
+</script>
+</body>
+</html>
