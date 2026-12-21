@@ -345,6 +345,7 @@ body{background:var(--bg);color:var(--white);font-family:-apple-system,BlinkMacS
         <div class="field"><label>Squat kg</label><input type="number" id="inSq" step="2.5" inputmode="decimal"></div>
         <div class="field"><label>Bench kg</label><input type="number" id="inBp" step="2.5" inputmode="decimal"></div>
         <div class="field"><label>Deadlift kg</label><input type="number" id="inDl" step="2.5" inputmode="decimal"></div>
+        <div class="field"><label>Your name</label><input type="text" id="inName" maxlength="20" placeholder="Lifter"></div>
       </div>
       <div class="mini-note">Update these after every max test. Every set in the 12 weeks recalculates instantly.</div>
       <div style="margin-top:10px"><button class="cta" onclick="saveMaxes()">Save &amp; Recalculate</button></div>
@@ -396,9 +397,10 @@ body{background:var(--bg);color:var(--white);font-family:-apple-system,BlinkMacS
 
 <script>
 /* ═══════════════════ STATE ═══════════════════ */
-const LS = { max:'sbd12.maxes', done:'sbd12.done', ex:'sbd12.ex', inst:'sbd12.installDismissed' };
+const LS = { max:'sbd12.maxes', done:'sbd12.done', ex:'sbd12.ex', inst:'sbd12.installDismissed', name:'sbd12.name' };
 let MAXES = { sq:170, bp:120, dl:180 };
 try { const m = JSON.parse(localStorage.getItem(LS.max)||'null'); if(m && m.sq && m.bp && m.dl) MAXES = m; } catch(e){}
+let LIFTER = (localStorage.getItem(LS.name)||'ShaHab').trim() || 'ShaHab';
 const doneSet = new Set(JSON.parse(localStorage.getItem(LS.done)||'[]'));
 let exDone = {};
 try { exDone = JSON.parse(localStorage.getItem(LS.ex)||'{}'); } catch(e){ exDone = {}; }
@@ -406,6 +408,22 @@ const kg = (lift,pct) => Math.round(MAXES[lift]*pct/2.5)*2.5;
 /* accessories scale from the baseline maxes the plan was written for (170/120/180) */
 const BASE = { sq:170, bp:120, dl:180 };
 const adj = (base,lift) => Math.round(base*(MAXES[lift]/BASE[lift])/2.5)*2.5;
+/* Max-test attempt ladder, generated from current maxes — works for any lifter */
+function maxTestsFor(liftKey){
+  const M = MAXES[liftKey];
+  const lo = kg(liftKey,1.0), hi = kg(liftKey,1.075);
+  return {
+    target:'Target: '+lo+'–'+hi+' kg',
+    attempts:[
+      {label:'Warm-up', kg:kg(liftKey,.35)+' kg', note:'× 5 reps'},
+      {label:'Warm-up', kg:kg(liftKey,.60)+' kg', note:'× 3 reps'},
+      {label:'Warm-up', kg:kg(liftKey,.78)+' kg', note:'× 2 reps'},
+      {label:'Opener', kg:kg(liftKey,.90)+' kg', note:'× 1 · should feel easy'},
+      {label:'2nd Attempt', kg:kg(liftKey,.96)+' kg', note:'× 1 · RPE 9'},
+      {label:'MAX', kg:lo+'–'+hi+' kg', note:'× 1 · new max', isMax:true},
+    ]
+  };
+}
 
 /* ═══════════════════ PROGRAM DATA ═══════════════════ */
 const weeks = [
@@ -501,32 +519,7 @@ const weeks = [
     desc:'Test new 1RM on all 3 lifts · Record everything',
     note:'<b>Test protocol.</b> Warm up properly — openers should feel easy. Rest 5 min before each max attempt. Never miss a lift: if unsure, take the lighter attempt. After the test, update your maxes in <b>Progress</b> — the next block builds itself.',
     isMax:true,
-    maxTests:[
-      { lift:'Back Squat', target:'Target: 175–182.5 kg', attempts:[
-        {label:'Warm-up', kg:'60 kg', note:'× 5 reps'},
-        {label:'Warm-up', kg:'100 kg', note:'× 3 reps'},
-        {label:'Warm-up', kg:'132.5 kg', note:'× 2 reps'},
-        {label:'Opener', kg:'152.5 kg', note:'× 1 · should feel easy'},
-        {label:'2nd Attempt', kg:'162.5 kg', note:'× 1 · RPE 9'},
-        {label:'MAX', kg:'170–182.5 kg', note:'× 1 · new max', isMax:true},
-      ]},
-      { lift:'Bench Press', target:'Target: 125–130 kg', attempts:[
-        {label:'Warm-up', kg:'50 kg', note:'× 5 reps'},
-        {label:'Warm-up', kg:'80 kg', note:'× 3 reps'},
-        {label:'Warm-up', kg:'100 kg', note:'× 2 reps'},
-        {label:'Opener', kg:'112.5 kg', note:'× 1 · should feel easy'},
-        {label:'2nd Attempt', kg:'120 kg', note:'× 1 · RPE 9'},
-        {label:'MAX', kg:'125–130 kg', note:'× 1 · new max', isMax:true},
-      ]},
-      { lift:'Conventional Deadlift', target:'Target: 185–192.5 kg', attempts:[
-        {label:'Warm-up', kg:'70 kg', note:'× 5 reps'},
-        {label:'Warm-up', kg:'110 kg', note:'× 3 reps'},
-        {label:'Warm-up', kg:'145 kg', note:'× 2 reps'},
-        {label:'Opener', kg:'162.5 kg', note:'× 1 · should feel easy'},
-        {label:'2nd Attempt', kg:'175 kg', note:'× 1 · RPE 9'},
-        {label:'MAX', kg:'182.5–192.5 kg', note:'× 1 · new max', isMax:true},
-      ]},
-    ],
+    maxLifts:[ {name:'Back Squat',key:'sq'}, {name:'Bench Press',key:'bp'}, {name:'Conventional Deadlift',key:'dl'} ],
     testDays:[
       {day:'SUN', lift:'Squat Max Test'},
       {day:'TUE', lift:'Bench Max Test'},
@@ -652,7 +645,7 @@ function renderPanels(){
         ${w.testDays.map(d=>`<div class="s-card"><div class="s-head"><div class="s-day">${d.day}</div><div class="s-info"><div class="s-name">${d.day==='FRI'?'Rest':'Max Test'}</div><div class="s-focus">${d.lift}</div></div></div><div class="rc-body" style="padding:13px">${d.day==='FRI'?'Full rest. Walk, sleep, eat.':'Work up to new 1RM.<br>Protocol below.'}</div></div>`).join('')}
       </div>
       <div class="max-section-title">Max Test Protocol — Attempt by Attempt</div>
-      ${w.maxTests.map(mt=>`<div class="max-lift-card"><div class="max-lift-head"><div class="max-lift-name">${mt.lift}</div><div class="max-lift-target">${mt.target}</div></div><div class="max-lift-body">${mt.attempts.map(a=>`<div class="attempt${a.isMax?' is-max':''}"><div class="a-num">${a.label}</div><div class="a-kg">${a.kg}</div><div class="a-note">${a.note}</div></div>`).join('')}</div></div>`).join('')}
+      ${w.maxLifts.map(L=>{ const mt=maxTestsFor(L.key); return `<div class="max-lift-card"><div class="max-lift-head"><div class="max-lift-name">${L.name}</div><div class="max-lift-target">${mt.target}</div></div><div class="max-lift-body">${mt.attempts.map(a=>`<div class="attempt${a.isMax?' is-max':''}"><div class="a-num">${a.label}</div><div class="a-kg">${a.kg}</div><div class="a-note">${a.note}</div></div>`).join('')}</div></div>`; }).join('')}
       <div class="w-note border-green">${w.note}</div>`;
     } else {
       const isCur = w.n===curW;
@@ -699,7 +692,7 @@ function renderToday(){
   const day = DAY_NAMES[d.getDay()];
   const h = d.getHours();
   const greet = h<5?'Still up?':h<12?'Good morning':h<17?'Good afternoon':h<21?'Good evening':'Late one';
-  document.getElementById('greet').textContent = greet + ', ShaHab 👋';
+  document.getElementById('greet').textContent = greet + ', ' + LIFTER + ' 👋';
   const QUOTES = [
     'Sunday is the tone-setter. Squat day — strong start.',
     'Rest day — the comeback starts here.',
@@ -727,6 +720,7 @@ function renderProgress(){
   document.getElementById('inSq').value = MAXES.sq;
   document.getElementById('inBp').value = MAXES.bp;
   document.getElementById('inDl').value = MAXES.dl;
+  document.getElementById('inName').value = LIFTER;
   const pct = Math.round(doneSet.size/12*100);
   document.getElementById('progFill').style.width = pct+'%';
   document.getElementById('progMeta').textContent = doneSet.size+' / 12 weeks done';
@@ -746,6 +740,9 @@ function saveMaxes(){
   const dl=parseFloat(document.getElementById('inDl').value);
   if(!(sq>0&&bp>0&&dl>0)){ toast('Enter all three maxes'); return; }
   MAXES={sq,bp,dl};
+  const nm=(document.getElementById('inName').value||'').trim();
+  LIFTER = nm || 'Lifter';
+  localStorage.setItem(LS.name, LIFTER);
   localStorage.setItem(LS.max, JSON.stringify(MAXES));
   renderPanels(); renderToday(); renderProgress();
   toast('Maxes saved — all weights recalculated ✓');
