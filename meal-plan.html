@@ -530,11 +530,11 @@ function switchTab(idx){
   document.querySelectorAll('.panel').forEach((p,i)=>p.classList.toggle('active',i===idx));
   window.scrollTo({top:0,behavior:'smooth'});
 }
-let tx=0;
-document.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+let tx=0, ty=0;
+document.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
 document.addEventListener('touchend',e=>{
-  const dx=e.changedTouches[0].clientX-tx;
-  if(Math.abs(dx)<50)return;
+  const dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty;
+  if(Math.abs(dx)<60 || Math.abs(dx)<Math.abs(dy)*1.5) return;
   const cur=[...document.querySelectorAll('.panel')].findIndex(p=>p.classList.contains('active'));
   if(dx<0&&cur<3)switchTab(cur+1);
   if(dx>0&&cur>0)switchTab(cur-1);

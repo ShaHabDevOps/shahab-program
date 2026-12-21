@@ -1,5 +1,5 @@
 /* ShaHab 12W — service worker (offline cache-first) */
-const CACHE = 'sbd12-v4';
+const CACHE = 'sbd12-v5';
 const ASSETS = [
   './12-week.html',
   './manifest.json',
