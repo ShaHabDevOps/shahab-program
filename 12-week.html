@@ -325,9 +325,9 @@ body{background:var(--bg);color:var(--white);font-family:-apple-system,BlinkMacS
 
     <div class="section-lbl">How this program works</div>
     <div class="rules">
-      <div class="rule r1"><div class="rule-ic">⏱️</div><div><b>4 Training Days</b><span>Sun · Mon · Tue · Wed · 6:30–8:30 PM</span></div></div>
+      <div class="rule r1"><div class="rule-ic">⏱️</div><div><b>4 Training Days</b><span>Sun · Tue · Wed · Fri · 6:30–8:30 PM</span></div></div>
       <div class="rule r2"><div class="rule-ic">🏋️</div><div><b>Belt Rule</b><span>ON at 85%+ on squat &amp; deadlift. OFF for warm-ups.</span></div></div>
-      <div class="rule r3"><div class="rule-ic">🌙</div><div><b>Friday Rule</b><span>Auto-regulated. Fuel + feel decide. Light or rest.</span></div></div>
+      <div class="rule r3"><div class="rule-ic">🌙</div><div><b>Friday Rule</b><span>Moderate upper day — fuel + feel decide, never grind.</span></div></div>
       <div class="rule r4"><div class="rule-ic">🛡️</div><div><b>Back Health</b><span>5-min routine after Tuesday &amp; Wednesday.</span></div></div>
     </div>
   </div>
@@ -404,7 +404,7 @@ body{background:var(--bg);color:var(--white);font-family:-apple-system,BlinkMacS
   <span>Safari → Share → <b>Add to Home Screen</b>. Opens fullscreen, works offline.</span>
 </div>
 
-<div class="footer">ShaHab 12-Week Program · 2026<br>Sun · Mon · Tue · Wed training · Thu rest · Fri auto · Sat closed</div>
+<div class="footer">ShaHab 12-Week Program · 2026<br>Sun · Tue · Wed · Fri training · Mon &amp; Thu rest · Sat closed</div>
 
 <script>
 /* ═══════════════════ STATE ═══════════════════ */
@@ -445,7 +445,7 @@ const weeks = [
           bpPri:{s:'4×6',p:.70}, cgb:{s:'3×8',p:.60}, row:75, fp:20,
           dl:{s:'4×5',p:.70}, ddl:{s:'3×5',p:.60}, lbp:{s:'3×6',p:.60}, lpd:70 },
     rest:{ thu:'Work day. Today\'s job: <b>positions, not power</b>. Eat every meal, sleep 8h — Week 1 sets the base.',
-           fri:'<b>If truly fresh + well fed:</b> empty-bar session — 2×5 squat · 2×5 bench · 2×5 deadlift, slow and perfect, 15 min max.<br><b>Low fuel or tired?</b> Full rest. The bar waits.' } },
+           fri:'First Friday session: <b>RPE 6 only</b>. Slept badly? Halve every set — no guilt.' } },
   { n:2, phase:'vol', name:'Volume — Build', rpe:'RPE 7.5',
     desc:'72.5% · Same sets, more weight · Back-health 2× / week',
     note:'<b>Same sets, +2.5% on the bar.</b> Last rep should feel like a 7.5 — never a grind. Back-health routine after Tuesday and Wednesday. Sleep 8 h: that is where the muscle is actually built.',
@@ -453,7 +453,7 @@ const weeks = [
           bpPri:{s:'4×6',p:.725}, cgb:{s:'3×8',p:.625}, row:77.5, fp:22.5,
           dl:{s:'4×5',p:.725}, ddl:{s:'3×5',p:.625}, lbp:{s:'3×6',p:.625}, lpd:72.5 },
     rest:{ thu:'Hit your <b>full protein</b> today even without training. A 20-min walk after dinner helps digestion and sleep.',
-           fri:'<b>Fresh?</b> 50% of max, 3×5 on all three — fast bar, be gone in 20 min.<br><b>Jumma day dragged out?</b> Rest. Nothing lost.' } },
+           fri:'Well fed + fresh? Full session. Dragged by Jumma? Same reps, half the sets.' } },
   { n:3, phase:'vol', name:'Volume — Peak', rpe:'RPE 8',
     desc:'75% · Highest volume of the block · Push every set',
     note:'<b>Volume peak.</b> If lower-back pain shows up mid-set, drop the weight 5% — <b>position first</b>. Paused squat at 60% is your technique insurance: slow down, stay tight, no bouncing.',
@@ -461,7 +461,7 @@ const weeks = [
           bpPri:{s:'4×6',p:.75}, cgb:{s:'3×8',p:.65}, row:80, fp:25,
           dl:{s:'4×5',p:.75}, ddl:{s:'3×5',p:.65}, lbp:{s:'3×6',p:.65}, lpd:75 },
     rest:{ thu:'Volume is peaking — soreness is adaptation. Gentle <b>10-min stretch</b> before bed. Phone down at 10:30.',
-           fri:'Volume peak — your legs want rest. Only <b>technique singles</b> if fueled: 50%, 5 total reps per lift. Otherwise none.' } },
+           fri:'Volume is high — this is a <b>support day</b>. Bar feeling slow? Drop to 2 sets each and leave.' } },
   { n:4, phase:'vol', name:'Volume — Heavy', rpe:'RPE 8.5',
     desc:'77.5% · Reps drop, load climbs · End of block 1',
     note:'<b>Last volume week.</b> Belt on for all working sets on squat and deadlift. Deficit deadlift is your floor-pull fix — 3-inch deficit, slow and controlled. Hardest week of block 1: eat, sleep, recover.',
@@ -469,7 +469,7 @@ const weeks = [
           bpPri:{s:'4×5',p:.775}, cgb:{s:'3×6',p:.675}, row:82.5, fp:25,
           dl:{s:'4×4',p:.775}, ddl:{s:'3×4',p:.675}, lbp:{s:'3×5',p:.675}, lpd:77.5 },
     rest:{ thu:'Hardest week of block 1. <b>Hydrate 3.5L</b>, no skipped meals. Tomorrow is your choice — fuel decides.',
-           fri:'End of block 1. <b>Recommended today: full rest.</b> If glowing: empty-bar groove only. Week 5 starts the heavy climb.' } },
+           fri:'Hardest week. If you\'re wrecked: <b>skip the session</b>, do 10 min mobility. Week 5 needs you fresh.' } },
   { n:5, phase:'str', name:'Strength — Enter', rpe:'RPE 8',
     desc:'80% · Heavy load · Low reps · 3-min rests',
     note:'<b>Strength block begins.</b> Reps drop, weight jumps. Rest 3 minutes between main-lift sets — no rushing. The paused squat stays light and perfect: it exists to protect your back, not to tire you.',
@@ -477,7 +477,7 @@ const weeks = [
           bpPri:{s:'5×4',p:.80}, cgb:{s:'3×6',p:.70}, row:85, fp:25,
           dl:{s:'5×3',p:.80}, ddl:{s:'3×4',p:.675}, lbp:{s:'3×5',p:.675}, lpd:80 },
     rest:{ thu:'Strength block running — heavier weights need heavier sleep. <b>8 hours, non-negotiable</b> this weekend.',
-           fri:'Strength block: if you lift at all — <b>crisp singles at 50%</b>, 3 per lift, zero grinding. Anything more: rest.' } },
+           fri:'Strength block. Friday stays light by design — <b>never grind on this day</b>.' } },
   { n:6, phase:'str', name:'Strength — Peak', rpe:'RPE 8.5',
     desc:'82.5% · Strongest loading of the block · No failed reps',
     note:'<b>Heaviest week of the strength block.</b> No failed reps — if a rep slows to a grind, end the set there. That is not weakness, that is CNS protection. Belt on at 85%+ always.',
@@ -485,7 +485,7 @@ const weeks = [
           bpPri:{s:'5×4',p:.825}, cgb:{s:'3×6',p:.725}, row:87.5, fp:27.5,
           dl:{s:'5×3',p:.825}, ddl:{s:'3×4',p:.70}, lbp:{s:'3×5',p:.70}, lpd:82.5 },
     rest:{ thu:'Last heavy week before deload. Eat like a lifter — Week 7 eats light on the bar, <b>not the plate</b>.',
-           fri:'Before deload, your CNS is whispering. Listen. <b>Mobility beats lifting today</b> — 10 min easy stretch if anything.' } },
+           fri:'Heavy midweek. Legs or back tired? <b>Cancel Friday entirely</b> and take a walk instead.' } },
   { n:7, phase:'del', name:'Deload', rpe:'RPE 5–6',
     desc:'60% · CNS reset · Mandatory · Sleep and eat well',
     note:'<b>Deload is not optional.</b> 60% will feel silly — do it anyway. No extra sets, no chasing accessories. The back-health routine continues (light). Your CNS rebuilds this week; the next block is built on what you do here.',
@@ -493,7 +493,7 @@ const weeks = [
           bpPri:{s:'3×5',p:.60}, cgb:null, row:70, fp:20,
           dl:{s:'3×5',p:.60}, ddl:null, lbp:{s:'3×5',p:.55}, lpd:65 },
     rest:{ thu:'Deload Thursday: you earned this. <b>Walk 30 min + stretch 10</b> — nothing more. The CNS rebuilds now.',
-           fri:'Deload Friday: <b>30-min walk + easy stretch.</b> That\'s the whole prescription. Enjoy it — you\'ll miss it in Week 8.' } },
+           fri:'Deload Friday: half the sets at 50%, or a 30-min walk. Choose the walk if tired.' } },
   { n:8, phase:'peak', name:'Peak — Enter', rpe:'RPE 8.5',
     desc:'85% · Heavy triples & doubles · 4-min rests',
     note:'<b>Peak begins.</b> Rest 4 minutes between heavy sets. Every rep fast and clean — no failure, no grinding. Belt on above 85% on every squat and deadlift set.',
@@ -501,7 +501,7 @@ const weeks = [
           bpPri:{s:'5×3',p:.85}, cgb:{s:'3×4',p:.75}, row:87.5, fp:25,
           dl:{s:'4×2',p:.85}, ddl:{s:'3×3',p:.70}, lbp:{s:'3×3',p:.70}, lpd:82.5 },
     rest:{ thu:'Peak week 1. Tonight: <b>visualize tomorrow\'s sets but stay calm</b>. Rest is training now, not a break from it.',
-           fri:'Peak phase entered. <b>Full rest recommended.</b> Sunday begins 4-minute rests — save everything for the bar.' } },
+           fri:'Peak begins — Friday is <b>maintenance only</b>. Nothing above RPE 6.5.' } },
   { n:9, phase:'peak', name:'Peak — Build', rpe:'RPE 9',
     desc:'87.5% · Doubles & singles feel powerful',
     note:'<b>Heaviest singles start now.</b> Singles should feel powerful, never desperate. If bar speed dies, stop. Sleep 8+ hours, extra carbs the day before each heavy session.',
@@ -509,15 +509,15 @@ const weeks = [
           bpPri:{s:'4×2',p:.875}, cgb:{s:'3×4',p:.775}, row:90, fp:27.5,
           dl:{s:'3×2',p:.875}, ddl:{s:'3×3',p:.725}, lbp:{s:'3×3',p:.725}, lpd:85 },
     rest:{ thu:'Heaviest singles this week. Today\'s job: <b>eat, sleep, breathe</b>. Heavy is earned by recovering, not chasing.',
-           fri:'Singles are heavy now. Rest. If truly electric: <b>empty bar × 5 reps, then walk out</b> — nothing more.' } },
+           fri:'Heavy singles midweek. Keep Friday short — stop one rep early on every set.' } },
   { n:10, phase:'peak', name:'Peak — Top', rpe:'RPE 9',
-    desc:'90% · Confidence singles · Friday = full rest',
-    note:'<b>Top singles week.</b> Confidence sets — fast, perfect reps only. This week Friday is <b>full rest</b>, no light session. Next week we sharpen, then we test.',
+    desc:'90% · Confidence singles · Friday session optional',
+    note:'<b>Top singles week.</b> Confidence sets — fast, perfect reps only. Friday\'s session is <b>optional this week</b> — skip it if anything feels off. Next week we sharpen, then we test.',
     cfg:{ sq:{s:'3×1',p:.90}, bpSec:{s:'3×2',p:.85}, psq:{s:'3×1',p:.75}, lp:120,
           bpPri:{s:'3×1',p:.90}, cgb:{s:'3×3',p:.80}, row:90, fp:27.5,
           dl:{s:'3×1',p:.90}, ddl:{s:'2×3',p:.75}, lbp:{s:'3×2',p:.75}, lpd:85 },
     rest:{ thu:'Confidence week. <b>No experiments, no new weights.</b> A calm body lifts heavy bars. Stretch and sleep.',
-           fri:'<b>Full rest — no option today.</b> The 90% singles mid-week were earned by the sets you don\'t lift now.' } },
+           fri:'Top singles week. <b>Friday is optional today</b> — anything feels off, choose rest.' } },
   { n:11, phase:'prep', name:'Test Prep', rpe:'RPE 6–7',
     desc:'Sharpen, don\'t tire · Fast bar speed · Sleep 8+ h',
     note:'<b>Sharpen, don\'t tire.</b> Everything at RPE 6–7 with fast bar speed. No fatigue this week — arrive at the test hungry. Hydrate, sleep 8+ h, back-health routine daily (light).',
@@ -525,7 +525,7 @@ const weeks = [
           bpPri:{s:'3×2',p:.70}, cgb:{s:'3×3',p:.65}, row:70, fp:20,
           dl:{s:'2×1',p:.70}, ddl:null, lbp:{s:'2×2',p:.60}, lpd:65 },
     rest:{ thu:'Sharpening week: light walk, full meals, early night. <b>Arrive at the test hungry and fresh</b>.',
-           fri:'Sharpening week. Optional: <b>10-min empty-bar groove.</b> Otherwise walk, pray, eat well, sleep early. Test week is close.' } },
+           fri:'Sharpening: two sets per exercise at most, then leave. Save it for the test.' } },
   { n:12, phase:'max', name:'Max Test Week', rpe:'100%',
     desc:'Test new 1RM on all 3 lifts · Record everything',
     note:'<b>Test protocol.</b> Warm up properly — openers should feel easy. Rest 5 min before each max attempt. Never miss a lift: if unsure, take the lighter attempt. After the test, update your maxes in <b>Progress</b> — the next block builds itself.',
@@ -607,8 +607,8 @@ function wedHTML(w){ const c=w.cfg; return sCard('WED','Training Day','Deadlift 
   kgRow(w,'WED','Paused Bench — Light','vol','bp',c.lbp,'Technique only')+
   exRow(w,'WED','Lat Pulldown','acc',adj(c.lpd,'dl')+' kg','3×12')+BH,'',w.n); }
 
-/* Monday = 4th day: bench volume + upper support. Kept moderate so Tuesday's heavy bench stays sharp. */
-const MONCFG = {
+/* Friday = 4th day: bench volume + upper support. Deliberately moderate — no CNS cost, Sunday squat stays safe. */
+const FRICFG = {
   1:{s:'4×6',p:.60,db:30,lat:65,lr:8,r:'3×10'},
   2:{s:'4×6',p:.60,db:30,lat:67.5,lr:8,r:'3×10'},
   3:{s:'4×6',p:.625,db:32.5,lat:70,lr:8,r:'3×10'},
@@ -621,15 +621,22 @@ const MONCFG = {
   10:{s:'3×3',p:.55,db:30,lat:65,lr:8,r:'3×10'},
   11:{s:'2×3',p:.50,db:20,lat:50,lr:6,r:'2×12'}
 };
-function monHTML(w){
-  const c = MONCFG[w.n]; if(!c) return '';
-  return sCard('MON','Training Day','Bench Volume · Upper Support',
-    exRow(w,'MON','Bench Press — Volume','vol',kg('bp',c.p)+' kg',c.s,'No grind · fast bar')+
-    exRow(w,'MON','Dumbbell Bench','acc',adj(c.db,'bp')+' kg','3×10')+
-    exRow(w,'MON','Lat Pulldown / Chin-up','acc',adj(c.lat,'dl')+' kg',c.r)+
-    exRow(w,'MON','Lateral Raise','acc',adj(c.lr,'bp')+' kg','3×15'),
+function friHTML(w){
+  const c = FRICFG[w.n]; if(!c) return '';
+  return sCard('FRI','Training Day','Bench Volume · Upper Support',
+    exRow(w,'FRI','Bench Press — Volume','vol',kg('bp',c.p)+' kg',c.s,'RPE 6–7 · never grind')+
+    exRow(w,'FRI','Dumbbell Bench','acc',adj(c.db,'bp')+' kg','3×10')+
+    exRow(w,'FRI','Lat Pulldown / Chin-up','acc',adj(c.lat,'dl')+' kg',c.r)+
+    exRow(w,'FRI','Lateral Raise','acc',adj(c.lr,'bp')+' kg','3×15')+
+    `<div class="mob"><b>Auto-regulate · fuel + feel decide</b>${w.rest.fri}</div>`,
   '',w.n);
 }
+const MON_ROT = [
+ 'Rest day. Tomorrow is Bench Primary — go in rested, not eager.',
+ 'No lifting. Walk if you like, eat on time — Tuesday is the priority.',
+ 'Stillness wins races between sessions. Sleep a lot, lift nothing.',
+ 'Rest with intent — every calm Monday sets up a stronger Tuesday.'
+];
 const SAT_ROT = [
  'Gym closed today. Walk the family, eat well, visualize clean reps.',
  'Full rest. Growth day in disguise — muscles repair now, not in the gym.',
@@ -644,7 +651,7 @@ const MOB_ROT = [
  'doorway pec stretch 30s/side · dead bug 2×8 · calf raises 2×15'
 ];
 function thuCard(w){ return restCard('THU','Work / Recovery', w.rest.thu + `<div class="mob"><b>Today's hit · 5 min</b>${MOB_ROT[w.n % MOB_ROT.length]}</div>`); }
-function friCard(w){ return restCard('FRI','Auto-Regulated', w.rest.fri, 'auto'); }
+function monCard(w){ return restCard('MON','Rest', MON_ROT[(w.n-1) % MON_ROT.length]); }
 function satCard(w){ return restCard('SAT','Gym Closed', SAT_ROT[w.n % SAT_ROT.length], 'resty closed'); }
 
 /* ═══════════════════ PROGRAM RENDER ═══════════════════ */
@@ -694,10 +701,10 @@ function renderPanels(){
       const curCls = d => (isCur && tDay===d) ? 'cur-session ' : '';
       div.innerHTML = hdr + `<div class="sessions">
         ${sunHTML(w).replace('class="s-card ','class="s-card '+curCls('SUN'))}
-        ${monHTML(w).replace('class="s-card ','class="s-card '+curCls('MON'))}
+        ${monCard(w)}
         ${tueHTML(w).replace('class="s-card ','class="s-card '+curCls('TUE'))}
         ${wedHTML(w).replace('class="s-card ','class="s-card '+curCls('WED'))}
-        ${thuCard(w)}${friCard(w)}${satCard(w)}
+        ${thuCard(w)}${friHTML(w).replace('class="s-card ','class="s-card '+curCls('FRI'))}${satCard(w)}
       </div>
       <div class="w-note border-${phaseColor[w.phase]}">${w.note}</div>`;
     }
@@ -722,9 +729,9 @@ function todayHTML(){
   } else if(day==='SUN') inner = sunHTML(w);
   else if(day==='TUE') inner = tueHTML(w);
   else if(day==='WED') inner = wedHTML(w);
-  else if(day==='MON') inner = monHTML(w);
+  else if(day==='MON') inner = monCard(w);
   else if(day==='THU') inner = thuCard(w);
-  else if(day==='FRI') inner = friCard(w);
+  else if(day==='FRI') inner = friHTML(w);
   else inner = satCard(w);
   return inner;
 }
@@ -736,11 +743,11 @@ function renderToday(){
   document.getElementById('greet').textContent = greet + ', ' + LIFTER + ' 👋';
   const QUOTES = [
     'Sunday is the tone-setter. Squat day — strong start.',
-    'Bench volume + upper support. Leave gas in the tank for Tuesday.',
+    'Rest day — eat on time, sleep early, tomorrow is bench.',
     'Bench day. Own every rep.',
     'Hinge heavy, back flat, belt tight.',
     'Recovery is not optional. Eat, sleep, walk.',
-    'Auto-regulated day. Listen to your body — no pushing.',
+    'Upper volume day — controlled, no grinding. Fuel + feel decide.',
     'Gym closed — grow at home.'
   ];
   document.getElementById('qline').textContent = QUOTES[d.getDay()];
