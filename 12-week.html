@@ -213,6 +213,9 @@ body{background:var(--bg);color:var(--white);font-family:-apple-system,BlinkMacS
 .field input:focus{outline:none;border-color:var(--red)}
 .field input::-webkit-outer-spin-button,.field input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .mini-note{font-size:10.5px;color:var(--muted);line-height:1.5;margin-top:9px}
+.credit{margin-top:11px;padding-top:9px;border-top:1px solid var(--border);font-size:10px;color:var(--muted);line-height:1.6;letter-spacing:.3px}
+.credit b{color:var(--white);font-weight:700}
+.credit span{color:var(--red);font-weight:800}
 .prog-bar{height:10px;background:var(--surface);border-radius:20px;overflow:hidden;border:1px solid var(--border)}
 .prog-fill{height:100%;background:linear-gradient(90deg,#e63946,#f4a261);border-radius:20px;transition:width .4s}
 .prog-meta{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-top:6px;letter-spacing:.5px}
@@ -322,7 +325,7 @@ body{background:var(--bg);color:var(--white);font-family:-apple-system,BlinkMacS
 
     <div class="section-lbl">How this program works</div>
     <div class="rules">
-      <div class="rule r1"><div class="rule-ic">⏱️</div><div><b>90 Min Sessions</b><span>6:30–8:30 PM · Sun · Tue · Wed</span></div></div>
+      <div class="rule r1"><div class="rule-ic">⏱️</div><div><b>4 Training Days</b><span>Sun · Mon · Tue · Wed · 6:30–8:30 PM</span></div></div>
       <div class="rule r2"><div class="rule-ic">🏋️</div><div><b>Belt Rule</b><span>ON at 85%+ on squat &amp; deadlift. OFF for warm-ups.</span></div></div>
       <div class="rule r3"><div class="rule-ic">🌙</div><div><b>Friday Rule</b><span>Auto-regulated. Fuel + feel decide. Light or rest.</span></div></div>
       <div class="rule r4"><div class="rule-ic">🛡️</div><div><b>Back Health</b><span>5-min routine after Tuesday &amp; Wednesday.</span></div></div>
@@ -360,12 +363,20 @@ body{background:var(--bg);color:var(--white);font-family:-apple-system,BlinkMacS
     </div>
 
     <div class="prog-card">
+      <div class="prog-title">Share <span>this app</span></div>
+      <div class="mini-note">Send the program to a training partner. Their weights stay separate — they just enter their own maxes.</div>
+      <div style="margin-top:10px"><button class="cta" onclick="shareApp()">🔗 Share with a friend</button></div>
+      <div class="credit">Built &amp; designed by <b>Shahabuddin</b> · <span>ShaHab</span></div>
+    </div>
+
+    <div class="prog-card">
       <div class="prog-title">App <span>Info</span></div>
       <div class="mini-note">
         Add to Home Screen for fullscreen + offline use.<br>
         iPhone: Safari → Share → Add to Home Screen.<br>
         Android / Chrome / Brave: menu → Install app.
       </div>
+      <div class="credit">SBD Powerlifting 12-Week · v1.0<br>Developed by <b>Shahabuddin (ShaHab)</b>, Kathmandu, Nepal</div>
     </div>
   </div>
 </div>
@@ -393,7 +404,7 @@ body{background:var(--bg);color:var(--white);font-family:-apple-system,BlinkMacS
   <span>Safari → Share → <b>Add to Home Screen</b>. Opens fullscreen, works offline.</span>
 </div>
 
-<div class="footer">ShaHab 12-Week Program · 2026<br>Sun · Tue · Wed training · Thu rest · Fri auto · Sat closed</div>
+<div class="footer">ShaHab 12-Week Program · 2026<br>Sun · Mon · Tue · Wed training · Thu rest · Fri auto · Sat closed</div>
 
 <script>
 /* ═══════════════════ STATE ═══════════════════ */
@@ -542,6 +553,20 @@ function toast(msg){
   clearTimeout(toast._h);
   toast._h = setTimeout(()=>t.classList.remove('show'), 1900);
 }
+async function shareApp(){
+  const data = {
+    title: 'SBD 12-Week Powerlifting Program',
+    text: 'Try this powerlifting app — 12-week SBD program that auto-adjusts every weight to your maxes. Built by Shahabuddin (ShaHab).',
+    url: 'https://shahabdevops.github.io/shahab-program/'
+  };
+  if(navigator.share){
+    try{ await navigator.share(data); }catch(e){}
+  } else if(navigator.clipboard){
+    try{ await navigator.clipboard.writeText(data.text + ' ' + data.url); toast('Link copied — paste it anywhere ✓'); }catch(e){ toast(data.url); }
+  } else {
+    toast(data.url);
+  }
+}
 function exKey(w, day, name){ return w+'-'+day+'-'+name; }
 function exRow(w, day, n, t, wt, s, nt){
   const k = exKey(w.n, day, n);
@@ -582,12 +607,29 @@ function wedHTML(w){ const c=w.cfg; return sCard('WED','Training Day','Deadlift 
   kgRow(w,'WED','Paused Bench — Light','vol','bp',c.lbp,'Technique only')+
   exRow(w,'WED','Lat Pulldown','acc',adj(c.lpd,'dl')+' kg','3×12')+BH,'',w.n); }
 
-const MON_ROT = [
- 'Recovery today. Tomorrow is Bench Primary — go in rested, not eager.',
- 'Easy day. Food on time, water on time — bench quality comes from Monday\'s discipline.',
- 'Stillness wins races between heavy weeks. Walk a little, sleep a lot.',
- 'Rest with intent — every calm Monday sets up a stronger Tuesday.'
-];
+/* Monday = 4th day: bench volume + upper support. Kept moderate so Tuesday's heavy bench stays sharp. */
+const MONCFG = {
+  1:{s:'4×6',p:.60,db:30,lat:65,lr:8,r:'3×10'},
+  2:{s:'4×6',p:.60,db:30,lat:67.5,lr:8,r:'3×10'},
+  3:{s:'4×6',p:.625,db:32.5,lat:70,lr:8,r:'3×10'},
+  4:{s:'4×5',p:.65,db:32.5,lat:70,lr:10,r:'3×10'},
+  5:{s:'3×5',p:.60,db:32.5,lat:70,lr:10,r:'3×10'},
+  6:{s:'3×5',p:.625,db:35,lat:72.5,lr:10,r:'3×10'},
+  7:{s:'3×5',p:.50,db:20,lat:50,lr:6,r:'2×12'},
+  8:{s:'3×4',p:.60,db:30,lat:65,lr:8,r:'3×10'},
+  9:{s:'3×3',p:.60,db:30,lat:65,lr:8,r:'3×10'},
+  10:{s:'3×3',p:.55,db:30,lat:65,lr:8,r:'3×10'},
+  11:{s:'2×3',p:.50,db:20,lat:50,lr:6,r:'2×12'}
+};
+function monHTML(w){
+  const c = MONCFG[w.n]; if(!c) return '';
+  return sCard('MON','Training Day','Bench Volume · Upper Support',
+    exRow(w,'MON','Bench Press — Volume','vol',kg('bp',c.p)+' kg',c.s,'No grind · fast bar')+
+    exRow(w,'MON','Dumbbell Bench','acc',adj(c.db,'bp')+' kg','3×10')+
+    exRow(w,'MON','Lat Pulldown / Chin-up','acc',adj(c.lat,'dl')+' kg',c.r)+
+    exRow(w,'MON','Lateral Raise','acc',adj(c.lr,'bp')+' kg','3×15'),
+  '',w.n);
+}
 const SAT_ROT = [
  'Gym closed today. Walk the family, eat well, visualize clean reps.',
  'Full rest. Growth day in disguise — muscles repair now, not in the gym.',
@@ -601,7 +643,6 @@ const MOB_ROT = [
  'ankle rocks × 15/side · thoracic rocks × 10 · plank 2×30s',
  'doorway pec stretch 30s/side · dead bug 2×8 · calf raises 2×15'
 ];
-function monCard(w){ return restCard('MON','Rest', MON_ROT[w.n % MON_ROT.length]); }
 function thuCard(w){ return restCard('THU','Work / Recovery', w.rest.thu + `<div class="mob"><b>Today's hit · 5 min</b>${MOB_ROT[w.n % MOB_ROT.length]}</div>`); }
 function friCard(w){ return restCard('FRI','Auto-Regulated', w.rest.fri, 'auto'); }
 function satCard(w){ return restCard('SAT','Gym Closed', SAT_ROT[w.n % SAT_ROT.length], 'resty closed'); }
@@ -653,7 +694,7 @@ function renderPanels(){
       const curCls = d => (isCur && tDay===d) ? 'cur-session ' : '';
       div.innerHTML = hdr + `<div class="sessions">
         ${sunHTML(w).replace('class="s-card ','class="s-card '+curCls('SUN'))}
-        ${monCard(w)}
+        ${monHTML(w).replace('class="s-card ','class="s-card '+curCls('MON'))}
         ${tueHTML(w).replace('class="s-card ','class="s-card '+curCls('TUE'))}
         ${wedHTML(w).replace('class="s-card ','class="s-card '+curCls('WED'))}
         ${thuCard(w)}${friCard(w)}${satCard(w)}
@@ -681,7 +722,7 @@ function todayHTML(){
   } else if(day==='SUN') inner = sunHTML(w);
   else if(day==='TUE') inner = tueHTML(w);
   else if(day==='WED') inner = wedHTML(w);
-  else if(day==='MON') inner = monCard(w);
+  else if(day==='MON') inner = monHTML(w);
   else if(day==='THU') inner = thuCard(w);
   else if(day==='FRI') inner = friCard(w);
   else inner = satCard(w);
@@ -695,7 +736,7 @@ function renderToday(){
   document.getElementById('greet').textContent = greet + ', ' + LIFTER + ' 👋';
   const QUOTES = [
     'Sunday is the tone-setter. Squat day — strong start.',
-    'Rest day — the comeback starts here.',
+    'Bench volume + upper support. Leave gas in the tank for Tuesday.',
     'Bench day. Own every rep.',
     'Hinge heavy, back flat, belt tight.',
     'Recovery is not optional. Eat, sleep, walk.',
