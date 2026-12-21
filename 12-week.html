@@ -403,6 +403,9 @@ const doneSet = new Set(JSON.parse(localStorage.getItem(LS.done)||'[]'));
 let exDone = {};
 try { exDone = JSON.parse(localStorage.getItem(LS.ex)||'{}'); } catch(e){ exDone = {}; }
 const kg = (lift,pct) => Math.round(MAXES[lift]*pct/2.5)*2.5;
+/* accessories scale from the baseline maxes the plan was written for (170/120/180) */
+const BASE = { sq:170, bp:120, dl:180 };
+const adj = (base,lift) => Math.round(base*(MAXES[lift]/BASE[lift])/2.5)*2.5;
 
 /* ═══════════════════ PROGRAM DATA ═══════════════════ */
 const weeks = [
@@ -574,17 +577,17 @@ function sunHTML(w){ const c=w.cfg; return sCard('SUN','Training Day','Squat Pri
   exRow(w,'SUN','Back Squat','pri',kg('sq',c.sq.p)+' kg',c.sq.s)+
   exRow(w,'SUN','Bench Press','sec',kg('bp',c.bpSec.p)+' kg',c.bpSec.s)+
   kgRow(w,'SUN','Paused Squat','fix','sq',c.psq,'2-sec pause · back position')+
-  exRow(w,'SUN','Leg Press','acc',c.lp+' kg','4×10'),'',w.n); }
+  exRow(w,'SUN','Leg Press','acc',adj(c.lp,'sq')+' kg','4×10'),'',w.n); }
 function tueHTML(w){ const c=w.cfg; return sCard('TUE','Training Day','Bench Primary · Weak Point',
   exRow(w,'TUE','Bench Press','pri',kg('bp',c.bpPri.p)+' kg',c.bpPri.s)+
   kgRow(w,'TUE','Close-Grip Bench','fix','bp',c.cgb,'Weak-point bench')+
-  exRow(w,'TUE','Barbell Row','acc',c.row+' kg','3×10')+
-  exRow(w,'TUE','Face Pulls','acc',c.fp+' kg','3×15')+BH,'',w.n); }
+  exRow(w,'TUE','Barbell Row','acc',adj(c.row,'dl')+' kg','3×10')+
+  exRow(w,'TUE','Face Pulls','acc',adj(c.fp,'bp')+' kg','3×15')+BH,'',w.n); }
 function wedHTML(w){ const c=w.cfg; return sCard('WED','Training Day','Deadlift Primary · Light Bench',
   exRow(w,'WED','Deadlift','pri',kg('dl',c.dl.p)+' kg',c.dl.s,'Belt at 85%+')+
   kgRow(w,'WED','Deficit Deadlift','fix','dl',c.ddl,'3-inch deficit · floor pull fix ⚡')+
   kgRow(w,'WED','Paused Bench — Light','vol','bp',c.lbp,'Technique only')+
-  exRow(w,'WED','Lat Pulldown','acc',c.lpd+' kg','3×12')+BH,'',w.n); }
+  exRow(w,'WED','Lat Pulldown','acc',adj(c.lpd,'dl')+' kg','3×12')+BH,'',w.n); }
 
 const MON_ROT = [
  'Recovery today. Tomorrow is Bench Primary — go in rested, not eager.',
