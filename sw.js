@@ -1,5 +1,5 @@
 /* ShaHab 12W — service worker (offline cache-first) */
-const CACHE = 'sbd12-v9';
+const CACHE = 'sbd12-v10';
 const ASSETS = [
   './12-week.html',
   './manifest.json',
@@ -36,7 +36,12 @@ self.addEventListener('fetch', (e) => {
           caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {});
           return res;
         })
-        .catch(() => caches.match('./12-week.html'));
+        .catch(() => {
+          /* only the app falls back to the app shell — other pages must fail honestly */
+          const p = new URL(e.request.url).pathname;
+          if (e.request.mode === 'navigate' && /(\/12-week\.html|\/shahab-program\/)$/.test(p)) return caches.match('./12-week.html');
+          return Response.error();
+        });
     })
   );
 });
